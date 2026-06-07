@@ -1,0 +1,158 @@
+.main {
+  position: relative;
+  width: 100%;
+}
+
+.scrollContainer {
+  position: relative;
+  width: 100%;
+  /* 
+   * Match the 500vh from the canvas wrapper so they scroll together.
+   * Sections will be placed absolutely or fixed, or we just rely on normal flow
+   * but spaced out to 100vh each.
+   */
+}
+
+.section {
+  position: relative;
+  min-height: 150vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 10; /* Above the canvas */
+  pointer-events: none; /* Let canvas handle events if needed, except for links */
+}
+
+.sectionContent {
+  pointer-events: auto;
+  padding: 0 5%;
+  max-width: 600px;
+}
+
+/* Hero Section */
+.heroSection {
+  align-items: center;
+  text-align: center;
+}
+
+.heroContent {
+  margin-top: -10vh; /* Adjust position based on where bottle appears */
+}
+
+.headline {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.subheadline {
+  font-size: 1.5rem;
+  color: var(--accent-gold);
+  margin-bottom: 1.5rem;
+}
+
+/* Sections Alternate Left/Right */
+.alignLeft {
+  align-items: flex-start;
+}
+
+.alignRight {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.sectionHeadline {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+/* Highlights list for Art of Fragrance */
+.highlightsList {
+  list-style: none;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.highlightsList li {
+  font-size: 1.1rem;
+  color: var(--text-heading);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.highlightsList li::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-gold);
+  border-radius: 50%;
+}
+
+/* Reassembly Section */
+.reassemblySection {
+  align-items: center;
+  text-align: center;
+  justify-content: flex-end;
+  padding-bottom: 10vh;
+}
+
+.ctaGroup {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.primaryCta {
+  background: var(--text-heading);
+  color: var(--bg-primary);
+  border: none;
+  padding: 1rem 2rem;
+  font-family: var(--font-secondary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.primaryCta:hover {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+}
+
+.secondaryCta {
+  background: transparent;
+  color: var(--text-heading);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1rem 2rem;
+  font-family: var(--font-secondary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.secondaryCta:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.microCopy {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Fade in animation for sections */
+.fadeUp {
+  opacity: 0;
+  transform: translateY(40px);
+}
